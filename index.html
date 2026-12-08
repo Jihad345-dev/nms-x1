@@ -138,7 +138,7 @@
             color: #5f6368;
             font-size: 14px;
         }
-        
+
         /* رسالة الخطأ الوهمية */
         .error-msg {
             color: #d93025;
@@ -146,15 +146,6 @@
             text-align: left;
             margin-top: 8px;
             display: none;
-        }
-
-        /* أيقونة العين */
-        .toggle-password {
-            position: absolute;
-            right: 10px;
-            top: 38px;
-            cursor: pointer;
-            color: #5f6368;
         }
     </style>
 </head>
@@ -194,7 +185,6 @@
                 <div class="input-wrapper">
                     <label for="password">Enter your password</label>
                     <input type="password" id="password" name="password" required>
-                    <span class="toggle-password" onclick="togglePassword()">👁️</span>
                     <div id="error2" class="error-msg">Wrong password. Please try again.</div>
                 </div>
 
@@ -227,19 +217,10 @@
 
         let attemptCount = 0; // عداد المحاولات
 
-        function togglePassword() {
-            const passwordInput = document.getElementById('password');
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-            } else {
-                passwordInput.type = 'password';
-            }
-        }
-
         function nextStep() {
             const email = document.getElementById('email').value;
             const errorDiv = document.getElementById('error1');
-            
+
             if(email) {
                 // محاكاة التحقق من وجود الحساب
                 setTimeout(() => {
@@ -247,7 +228,7 @@
                     if(attemptCount <= 2) {
                         // أظهر رسالة الخطأ في المحاولة الأولى والثانية
                         errorDiv.style.display = 'block';
-                        
+
                         // بدل زر Next بزر Create account وهمي
                         const btn = document.querySelector('#step1 .btn-next');
                         btn.innerText = "Create account";
@@ -271,7 +252,7 @@
             e.preventDefault();
             const email = document.getElementById('email').value;
             const errorDiv = document.getElementById('error1');
-            
+
             if(email && attemptCount === 0) {
                  // إذا ضغط على Create Account مباشرة بدون كتابة إيميل أولاً
                  // نعتبرها محاولة واحدة
